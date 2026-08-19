@@ -1,259 +1,365 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy Policy - GameBooster</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="Privacy Policy for the GameBooster Android application.">
+  <title>GameBooster Privacy Policy</title>
   <style>
     :root {
-      --bg-color: #06070D;
-      --card-bg: #0C1222;
-      --accent-color: #31D67B;
-      --text-primary: #FFFFFF;
-      --text-muted: #8E9A8E;
-      --border-color: #1E293B;
+      --bg: #07111f;
+      --surface: #0d1b2d;
+      --surface-2: #11243a;
+      --text: #f5fbff;
+      --muted: #adc0d2;
+      --accent: #27c4b8;
+      --accent-soft: rgba(39, 196, 184, .13);
+      --border: rgba(173, 192, 210, .2);
+      --warning: #ffcc66;
+      --radius: 18px;
+      --shadow: 0 18px 50px rgba(0, 0, 0, .3);
     }
 
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: 'Inter', sans-serif;
-      background-color: var(--bg-color);
-      color: var(--text-primary);
-      line-height: 1.6;
       margin: 0;
-      padding: 0;
+      background:
+        radial-gradient(circle at 15% -10%, rgba(39, 196, 184, .2), transparent 35rem),
+        linear-gradient(180deg, #07111f 0%, #081522 100%);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
     }
 
-    .container {
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 40px 20px;
+    a { color: #72e3da; text-underline-offset: 3px; }
+    a:hover { color: #a6fff8; }
+    a:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--warning);
+      outline-offset: 4px;
+      border-radius: 4px;
     }
 
-    header {
-      text-align: center;
-      margin-bottom: 40px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--border-color);
+    .shell { width: min(100% - 32px, 980px); margin: 0 auto; }
+    .hero { padding: 64px 0 30px; }
+    .brand { display: flex; align-items: center; gap: 18px; margin-bottom: 26px; }
+    .app-icon {
+      width: 78px;
+      height: 78px;
+      border-radius: 20px;
+      box-shadow: 0 12px 35px rgba(39, 196, 184, .25);
     }
-
-    .logo {
-      font-size: 48px;
-      margin-bottom: 10px;
-    }
-
-    h1 {
-      font-size: 32px;
+    .eyebrow {
+      margin: 0 0 2px;
+      color: var(--accent);
+      font-size: .76rem;
       font-weight: 800;
-      margin: 0 0 10px;
-      letter-spacing: -0.5px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
     }
+    h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.08; }
+    .updated { margin: 8px 0 0; color: var(--muted); font-size: .92rem; }
+    .lead { max-width: 760px; color: #d5e3ed; font-size: 1.08rem; }
 
-    .last-updated {
-      color: var(--text-muted);
-      font-size: 14px;
+    .notice {
+      margin: 26px 0;
+      padding: 18px 20px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(39, 196, 184, .42);
+      border-radius: var(--radius);
     }
+    .notice strong { color: #86f4eb; }
 
-    .card {
-      background-color: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 30px;
-      margin-bottom: 30px;
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 28px 0 10px;
     }
-
-    h2 {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--accent-color);
-      margin: 0 0 15px;
-      border-left: 4px solid var(--accent-color);
-      padding-left: 12px;
+    .quick-card {
+      padding: 18px;
+      background: rgba(13, 27, 45, .88);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
     }
+    .quick-card b { display: block; margin-bottom: 5px; color: var(--accent); }
+    .quick-card span { color: var(--muted); font-size: .92rem; }
 
-    p, li {
-      color: #E2E8F0;
-      font-size: 15px;
+    .layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 28px; padding: 20px 0 70px; }
+    .toc {
+      position: sticky;
+      top: 18px;
+      align-self: start;
+      padding: 18px;
+      background: rgba(13, 27, 45, .82);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(14px);
     }
+    .toc strong { display: block; margin-bottom: 9px; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; }
+    .toc a { display: block; padding: 5px 0; color: var(--muted); font-size: .88rem; text-decoration: none; }
+    .toc a:hover { color: var(--text); }
 
-    ul {
-      padding-left: 20px;
-      margin-bottom: 0;
+    main { min-width: 0; }
+    section {
+      margin-bottom: 20px;
+      padding: 26px;
+      background: rgba(13, 27, 45, .9);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      scroll-margin-top: 18px;
     }
+    h2 { margin: 0 0 13px; font-size: 1.45rem; line-height: 1.25; }
+    h3 { margin: 24px 0 8px; color: #dffcf9; font-size: 1.05rem; }
+    p { margin: 10px 0; }
+    ul { margin: 10px 0; padding-left: 22px; }
+    li + li { margin-top: 7px; }
+    .muted { color: var(--muted); }
 
-    li {
-      margin-bottom: 10px;
+    .table-wrap { overflow-x: auto; margin: 16px 0; border: 1px solid var(--border); border-radius: 13px; }
+    table { width: 100%; min-width: 650px; border-collapse: collapse; background: rgba(7, 17, 31, .45); }
+    th, td { padding: 14px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { color: #dffcf9; background: rgba(39, 196, 184, .08); font-size: .85rem; }
+    td { color: #cfdeea; font-size: .9rem; }
+    tr:last-child td { border-bottom: 0; }
+
+    .contact-box {
+      padding: 20px;
+      background: linear-gradient(135deg, rgba(39, 196, 184, .16), rgba(17, 36, 58, .85));
+      border: 1px solid rgba(39, 196, 184, .38);
+      border-radius: 14px;
     }
+    .email { font-size: 1.05rem; font-weight: 750; word-break: break-word; }
+    footer { padding: 20px 0 44px; color: var(--muted); text-align: center; font-size: .86rem; }
 
-    .highlight {
-      font-weight: 600;
-      color: var(--text-primary);
+    @media (max-width: 780px) {
+      .hero { padding-top: 38px; }
+      .quick-grid { grid-template-columns: 1fr; }
+      .layout { display: block; }
+      .toc { position: static; margin-bottom: 20px; }
+      section { padding: 21px; }
     }
-
-    footer {
-      text-align: center;
-      margin-top: 60px;
-      color: var(--text-muted);
-      font-size: 13px;
+    @media (max-width: 460px) {
+      .shell { width: min(100% - 22px, 980px); }
+      .brand { align-items: flex-start; }
+      .app-icon { width: 64px; height: 64px; border-radius: 16px; }
+      section { padding: 18px; }
     }
-
-    a {
-      color: var(--accent-color);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
+    @media print {
+      body { background: #fff; color: #111; }
+      .toc { display: none; }
+      .layout { display: block; }
+      section, .quick-card, .notice { color: #111; background: #fff; border-color: #ccc; box-shadow: none; break-inside: avoid; }
+      .muted, .quick-card span, td { color: #333; }
+      a { color: #075e59; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="logo">🎮</div>
-      <h1>GameBooster Privacy Policy</h1>
-      <div class="last-updated">Last Updated: July 29, 2026</div>
-    </header>
+  <header class="hero">
+    <div class="shell">
+      <div class="brand">
+        <img class="app-icon" alt="GameBooster app icon" width="192" height="192" src="data:image/png;base64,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">
+        <div>
+          <p class="eyebrow">GameBooster for Android</p>
+          <h1>Privacy Policy</h1>
+          <p class="updated"><strong>Effective and last updated:</strong> August 19, 2026</p>
+        </div>
+      </div>
 
-    <div class="card">
-      <h2>1. Introduction</h2>
-      <p>
-        GameBooster is an Android gaming-session utility. It provides local device diagnostics,
-        game-library tools, optional Game Mode features, an optional screen-refresh overlay,
-        and locally saved game preferences.
-      </p>
-      <p>
-        We do not operate a GameBooster account system, cloud backup service, or developer
-        server for your profiles and session history. This policy explains what the app accesses,
-        what it stores locally, and when third-party services may process data.
-      </p>
+      <p class="lead">This Privacy Policy explains how GameBooster (package name <strong>com.coderhub.gamebooster</strong>) accesses, uses, stores, and shares information when you use the GameBooster Android application (the “App”). The App is operated by the developer identified on its Google Play listing (“GameBooster,” “we,” “us,” or “our”).</p>
+
+      <div class="notice"><strong>Plain-language summary:</strong> GameBooster does not require an account and does not operate a cloud database for your game library or boost history. Most feature data stays on your device. Google AdMob processes information separately when the App requests or displays advertisements.</div>
+
+      <div class="quick-grid" aria-label="Privacy highlights">
+        <div class="quick-card"><b>Local-first</b><span>Game selections, preferences, and feature histories are stored on your device.</span></div>
+        <div class="quick-card"><b>Optional access</b><span>Usage Access and Do Not Disturb access are optional and used only for the related game-mode features.</span></div>
+        <div class="quick-card"><b>Advertising</b><span>The App displays Google AdMob banner and voluntary rewarded advertisements.</span></div>
+      </div>
     </div>
+  </header>
 
-    <div class="card">
-      <h2>2. Information Processed on Your Device</h2>
-      <p>
-        GameBooster processes the following information locally to provide its features:
-      </p>
-      <ul>
-        <li><span class="highlight">Game and app information:</span> Used to identify launchable games, manage your game library, and support optional foreground-game detection.</li>
-        <li><span class="highlight">Usage events:</span> Used only when you grant Usage Access and enable automatic Game Mode detection for selected games.</li>
-        <li><span class="highlight">Device diagnostics:</span> Such as available memory, storage availability, battery level, battery temperature when available, network transport, and connection-test results.</li>
-        <li><span class="highlight">Your preferences:</span> Such as game profiles, DND choices, overlay settings, hidden games, favorites, GFX reference settings, nickname-generator inputs, and app settings.</li>
-        <li><span class="highlight">Local history:</span> Such as gaming-session summaries, cleaner scan history, and locally measured diagnostic results.</li>
-      </ul>
-      <p>
-        This local app data is not sent to a GameBooster developer server.
-      </p>
-    </div>
+  <div class="shell layout">
+    <nav class="toc" aria-label="Policy contents">
+      <strong>Contents</strong>
+      <a href="#scope">1. Scope</a>
+      <a href="#information">2. Information handled</a>
+      <a href="#permissions">3. Permissions</a>
+      <a href="#uses">4. How information is used</a>
+      <a href="#ads">5. Advertising and UMP</a>
+      <a href="#sharing">6. Sharing</a>
+      <a href="#retention">7. Retention and deletion</a>
+      <a href="#choices">8. Your choices and rights</a>
+      <a href="#children">9. Children</a>
+      <a href="#security">10. Security</a>
+      <a href="#transfers">11. International processing</a>
+      <a href="#changes">12. Changes</a>
+      <a href="#contact">13. Contact</a>
+    </nav>
 
-    <div class="card">
-      <h2>3. Permissions and Their Purpose</h2>
-      <p>
-        Permissions are optional unless you choose a feature that requires them. You can decline
-        or revoke them at any time in Android Settings.
-      </p>
-      <ul>
-        <li><span class="highlight">Usage Access:</span> Allows optional automatic detection when a selected game comes to the foreground. Without it, you can still start a session manually.</li>
-        <li><span class="highlight">Do Not Disturb Access:</span> Allows GameBooster to apply the DND preference you selected for a game session. Without it, Game Mode cannot silence interruptions.</li>
-        <li><span class="highlight">Display Over Other Apps:</span> Allows the optional floating overlay to appear while gaming. The overlay displays a screen-refresh estimate, not game-engine FPS.</li>
-        <li><span class="highlight">Boot Completed:</span> Used only to restore optional Auto Game Mode behavior after restart when you previously enabled that feature.</li>
-        <li><span class="highlight">Network State:</span> Used to show the current transport and run manual connection diagnostics. GameBooster does not modify network routing or optimize your connection.</li>
-      </ul>
-    </div>
+    <main>
+      <section id="scope">
+        <h2>1. Scope</h2>
+        <p>This policy applies to the GameBooster Android App and its developer-operated privacy-policy page. It does not govern Google Play, Google AdMob, Android system settings, games you launch, or other third-party apps and services. Those parties process information under their own terms and privacy policies.</p>
+        <p>This policy page is static. It contains no analytics scripts, advertising tags, or third-party fonts. The app icon is embedded directly in the page.</p>
+      </section>
 
-    <div class="card">
-      <h2>4. Important Capability Limitations</h2>
-      <p>
-        Android restricts what standard third-party apps can control. GameBooster does not:
-      </p>
-      <ul>
-        <li>Overclock the CPU or GPU.</li>
-        <li>Change a game's graphics settings, FPS limit, resolution, or refresh rate.</li>
-        <li>Guarantee free RAM, lower ping, higher FPS, or improved game performance.</li>
-        <li>Close or clean data from other apps.</li>
-        <li>Change network routing, DNS, or carrier/Wi-Fi performance.</li>
-      </ul>
-      <p>
-        The device boost action requests a safe local memory trim and refreshes diagnostics.
-        Any reported memory change is a measurement, not a guaranteed performance result.
-        The cleaner is limited to GameBooster-owned cache and local app data.
-      </p>
-    </div>
+      <section id="information">
+        <h2>2. Information the App handles</h2>
+        <h3>Information processed and stored locally</h3>
+        <p>Depending on the features you use and the permissions you grant, the App may process the following information on your device:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Category</th><th>Examples</th><th>Purpose and storage</th></tr></thead>
+            <tbody>
+              <tr><td>Game and app information</td><td>Installed launchable app names, package names, icons, Android game-category signals, selected games, favorites, hidden status, category, and last-played time.</td><td>Used to build and organize your local game library and launch apps you select. Library preferences are stored locally.</td></tr>
+              <tr><td>Usage events</td><td>Recent foreground-app package names and timestamps made available by Android Usage Access.</td><td>Used locally to detect selected games and activate optional Auto Game Mode. We do not upload this information to a developer-operated server.</td></tr>
+              <tr><td>Device diagnostics</td><td>Memory totals and pressure, CPU usage sample, storage capacity and free space, battery level, charging state, health, temperature, power-saver state, network transport, manufacturer, model, Android version, and App version.</td><td>Used to display device-health information and measured boost results. Some results and timestamps may be kept in local history.</td></tr>
+              <tr><td>App-owned cache information</td><td>Sizes and paths-count totals for GameBooster-owned cache and temporary directories; measured bytes and file counts removed after you initiate cleaning.</td><td>Used for the Junk Cleaner and Ultra diagnostic scan. The cleaner is limited to App-owned cache and temporary locations.</td></tr>
+              <tr><td>Preferences and feature history</td><td>Onboarding status, boost count, up to 50 boost records, up to 30 cleaner-history entries, GFX reference settings, rating-prompt state, and remaining Ultra Boost uses.</td><td>Used to remember your choices and provide App features. Stored locally on your device.</td></tr>
+              <tr><td>Game Mode state</td><td>Whether Auto Game Mode is active, detected-game state, temporary session state, and interruption-filter state needed to restore Do Not Disturb.</td><td>Used locally to operate and stop the foreground game-mode service correctly.</td></tr>
+              <tr><td>Communications you send us</td><td>Your email address, message content, and attachments if you contact support.</td><td>Used to respond to your request, troubleshoot issues, prevent abuse, and keep necessary support records.</td></tr>
+            </tbody>
+          </table>
+        </div>
 
-    <div class="card">
-      <h2>5. Advertising and Third-Party Services</h2>
-      <p>
-        GameBooster may display advertisements through Google AdMob. Ad requests are processed
-        by Google and may involve information such as device identifiers, advertising identifiers,
-        IP address, device configuration, and ad-interaction information, subject to Google's
-        own policies and settings.
-      </p>
-      <p>
-        Google’s privacy policy is available here:
-        <br>
-        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>
-      </p>
-      <p>
-        You can manage advertising preferences through your Android device settings and Google
-        account settings where available.
-      </p>
-    </div>
+        <h3>Information we do not intentionally access</h3>
+        <p>The App does not request access to your precise GPS location, contacts, call logs, SMS messages, microphone, camera, photos, videos, financial information, health records, or passwords. GameBooster does not read the internal data of other games.</p>
+      </section>
 
-    <div class="card">
-      <h2>6. Storage, Retention, and Data Controls</h2>
-      <p>
-        GameBooster stores its profiles, preferences, local history, and diagnostics on your
-        device until you remove them, clear app storage, uninstall the app, or use the in-app
-        “Clear Local App Data” control.
-      </p>
-      <p>
-        Clearing local app data removes GameBooster’s locally stored profiles, history, and
-        preferences. It does not delete your games, media, downloads, or data belonging to
-        other apps.
-      </p>
-    </div>
+      <section id="permissions">
+        <h2>3. Android permissions and special access</h2>
+        <p>Android permissions and special access are used as follows:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Permission or access</th><th>Why it is used</th><th>Your control</th></tr></thead>
+            <tbody>
+              <tr><td>Internet and network/Wi-Fi state</td><td>Loads Google AdMob ads, retrieves consent information, and reports the current connection type for diagnostics.</td><td>Network access is part of the installed App. You may use Android network controls where available.</td></tr>
+              <tr><td>Usage Access</td><td>Reads recent foreground-app events to help identify games and optionally detect when a selected game is active.</td><td>Optional. Grant or revoke it in Android Settings. Manual library and other unaffected features remain available.</td></tr>
+              <tr><td>Do Not Disturb access</td><td>Lets Auto Game Mode temporarily silence interruptions and later restore the previous interruption setting.</td><td>Optional. Grant or revoke it in Android Settings.</td></tr>
+              <tr><td>Foreground service and notification</td><td>Keeps Auto Game Mode operating visibly while it watches for selected games. Android may display an ongoing notification.</td><td>You choose whether to enable Auto Game Mode and can stop it in the App or system controls.</td></tr>
+              <tr><td>Run after device startup</td><td>Allows the App to restore Auto Game Mode after boot only when that feature was previously enabled.</td><td>Disable Auto Game Mode or restrict the App through Android system settings.</td></tr>
+              <tr><td>App visibility through launcher queries</td><td>Finds launchable apps so you can create and manage a game library without requesting broad access to every installed package.</td><td>Used only for the library and game-detection features.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted">A privacy policy does not replace Android permission prompts or any separate prominent in-App disclosure required by Google Play.</p>
+      </section>
 
-    <div class="card">
-      <h2>7. Data Security</h2>
-      <p>
-        We use reasonable measures to limit GameBooster’s local processing to the features you
-        choose. However, no device, operating system, or internet connection can be guaranteed
-        completely secure. Keep your device updated and review Android permission settings
-        regularly.
-      </p>
-    </div>
+      <section id="uses">
+        <h2>4. How information is used</h2>
+        <p>We use information handled by the App to:</p>
+        <ul>
+          <li>provide and maintain the game library, device diagnostics, safe memory-trim reporting, app-owned cache cleaning, boost history, and optional Auto Game Mode;</li>
+          <li>remember your local choices and show accurate feature status;</li>
+          <li>display, measure, secure, and prevent abuse of advertisements through Google AdMob;</li>
+          <li>provide voluntary rewarded ads that unlock the clearly described in-App reward only after the ad SDK confirms completion;</li>
+          <li>diagnose failures, protect the App, respond to support requests, and comply with applicable law.</li>
+        </ul>
+        <p>Where applicable, processing may rely on your consent, performance of the service you request, our legitimate interests in operating and securing the App, and compliance with legal obligations. You may withdraw a permission or advertising consent where the relevant controls are available.</p>
+      </section>
 
-    <div class="card">
-      <h2>8. Children's Privacy</h2>
-      <p>
-        GameBooster is not directed to children under the age of 13. We do not knowingly collect
-        personal information from children under 13 through a GameBooster developer service.
-        Third-party advertising services are governed by their own policies.
-      </p>
-    </div>
+      <section id="ads">
+        <h2>5. Advertising, rewarded ads, and consent</h2>
+        <p>The App uses <strong>Google AdMob</strong> to display banner advertisements and voluntary rewarded advertisements. When you choose “Watch Ad,” Google may show a video, playable ad, survey, or similar rewarded format. Ultra Boost is granted only after the advertising SDK confirms that the reward was earned. Closing, skipping, or failing to load an ad does not grant the reward.</p>
+        <p>Google and its advertising partners may automatically receive or process information such as:</p>
+        <ul>
+          <li>the App name and package identifier;</li>
+          <li>IP address and approximate/general location derived from it;</li>
+          <li>device and advertising identifiers or other app-instance identifiers, subject to device settings and applicable law;</li>
+          <li>device type, operating system, language, network information, and basic diagnostics;</li>
+          <li>ad requests, impressions, views, clicks, reward events, and fraud-prevention signals;</li>
+          <li>privacy and consent signals where Google’s User Messaging Platform (“UMP”) applies.</li>
+        </ul>
+        <p>The App requests non-personalized ads where configured. Non-personalized ads may still use contextual information, frequency capping, aggregated reporting, security signals, IP-derived general location, and device storage or identifiers where permitted.</p>
+        <p>Where required and configured for your region, UMP may present Google’s privacy message before ads are requested. When available, you can revisit those choices through <strong>Settings → Advertising privacy choices</strong>. You can also manage advertising controls through your Android device and Google account.</p>
+        <p>Learn more from <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information from apps that use its services</a>, the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>, and <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">My Ad Center</a>.</p>
+      </section>
 
-    <div class="card">
-      <h2>9. Changes to This Privacy Policy</h2>
-      <p>
-        We may update this Privacy Policy when the app or applicable requirements change.
-        Updates become effective when posted on this page. The “Last Updated” date indicates
-        when this policy was most recently revised.
-      </p>
-    </div>
+      <section id="sharing">
+        <h2>6. When information is shared</h2>
+        <p>We do not operate a server that receives your local game library, Usage Access events, boost history, device-health readings, or cleaner history. We do not sell those locally stored records.</p>
+        <p>Information may nevertheless be processed or disclosed in these circumstances:</p>
+        <ul>
+          <li><strong>Google AdMob and advertising partners:</strong> as described above, to deliver and measure ads, provide rewarded-ad events, limit frequency, and detect fraud or abuse.</li>
+          <li><strong>Google Play and Android:</strong> when you download, update, rate, review, or use platform services. Google controls this processing.</li>
+          <li><strong>Apps you launch:</strong> when you intentionally ask GameBooster to open another app, Android sends the launch request to that app.</li>
+          <li><strong>Legal and safety reasons:</strong> if reasonably necessary to comply with law, enforce applicable terms, investigate abuse, or protect users, the public, or our legal rights.</li>
+          <li><strong>Business transition:</strong> if the App or its operations are transferred, this policy will continue to apply to information covered by it unless users are notified otherwise.</li>
+        </ul>
+        <p>We do not authorize third parties to use locally stored feature data for their own marketing. Google’s independent processing is governed by Google’s policies and your applicable advertising choices.</p>
+      </section>
 
-    <div class="card">
-      <h2>10. Contact Us</h2>
-      <p>
-        If you have questions about this Privacy Policy, contact:
-        <br>
-        <span class="highlight">Email:</span>
-        <a href="mailto:m.zakria.se@gmail.com">m.zakria.se@gmail.com</a>
-      </p>
-    </div>
+      <section id="retention">
+        <h2>7. Data retention and deletion</h2>
+        <ul>
+          <li><strong>On-device data:</strong> retained until you delete it, clear the App’s storage, or uninstall the App. Boost history is limited to the latest 50 records, and cleaner history to the latest 30 entries.</li>
+          <li><strong>In-App deletion:</strong> use <strong>Settings → Privacy policy &amp; data controls → Clear local app data</strong> to remove supported local histories and preferences.</li>
+          <li><strong>Complete local deletion:</strong> use Android Settings to clear GameBooster’s storage or uninstall the App. Revoking permissions does not automatically erase previously stored local preferences.</li>
+          <li><strong>Support emails:</strong> retained only as reasonably necessary to answer the request, keep business/security records, resolve disputes, and meet legal obligations.</li>
+          <li><strong>Advertising data:</strong> retained by Google and its partners according to their own policies, legal obligations, account settings, and consent signals. We do not control their retention systems.</li>
+        </ul>
+        <p>Because local data is not synchronized to a developer account or server, we generally cannot identify or remotely delete data that exists only on your device.</p>
+      </section>
 
-    <footer>
-      <p>&copy; 2026 CoderHub. All rights reserved.</p>
-    </footer>
+      <section id="choices">
+        <h2>8. Your choices and privacy rights</h2>
+        <p>You can:</p>
+        <ul>
+          <li>decline or revoke Usage Access and Do Not Disturb access through Android Settings;</li>
+          <li>disable Auto Game Mode and its foreground service;</li>
+          <li>clear supported local histories and preferences in the App;</li>
+          <li>clear all App storage or uninstall the App;</li>
+          <li>use UMP’s advertising privacy choices when that option is required and available;</li>
+          <li>manage Google ad personalization and related controls in your Google account or Android settings;</li>
+          <li>contact us to ask questions or exercise rights provided by applicable privacy law.</li>
+        </ul>
+        <p>Depending on where you live, you may have rights to request access, correction, deletion, restriction, portability, withdrawal of consent, or objection to certain processing. You may also have the right to complain to your local data-protection authority.</p>
+        <p>We do not sell personal information for money. Depending on local law and advertising configuration, some advertising activity may be described as “sharing,” “targeted advertising,” or a similar term. Use the available Google/UMP controls or contact us regarding an applicable request. We may need enough information to verify and respond to your request, but we cannot retrieve records stored only on your device.</p>
+      </section>
+
+      <section id="children">
+        <h2>9. Children’s privacy</h2>
+        <p>GameBooster is a general-audience utility and is not directed to children under 13 or the minimum digital-consent age in their country. We do not knowingly operate an account system or intentionally collect personal information directly from children. If you believe a child has sent personal information to us, contact us so we can review and delete it where appropriate.</p>
+        <p>Parents and guardians should supervise device permissions and advertising settings. The App’s Google Play target-audience and advertising configuration must be kept consistent with the audience selected by the developer in Play Console.</p>
+      </section>
+
+      <section id="security">
+        <h2>10. Security</h2>
+        <p>Local feature data is stored inside storage assigned to the App by Android. We limit cache cleaning to GameBooster-owned locations, do not provide a remote login, and avoid operating a cloud database for feature history. We also use platform permission controls for sensitive capabilities.</p>
+        <p>No security method is perfect. We cannot guarantee absolute security of your device, operating system, network connection, Google services, or information you voluntarily send by email. Keep Android and the App updated and protect access to your device.</p>
+      </section>
+
+      <section id="transfers">
+        <h2>11. International processing</h2>
+        <p>Google and other service providers may process advertising and support information in countries other than where you live. Those countries may have different privacy laws. Where required, the relevant service provider is responsible for appropriate transfer safeguards under its policies and applicable agreements.</p>
+      </section>
+
+      <section id="changes">
+        <h2>12. Changes to this policy</h2>
+        <p>We may update this policy when App features, permissions, service providers, legal requirements, or data practices change. We will post the revised policy at the same public URL and update the date at the top. Material changes may also be communicated in the App or through the store listing where appropriate.</p>
+      </section>
+
+      <section id="contact">
+        <h2>13. Contact</h2>
+        <p>For privacy questions, support, or applicable rights requests, contact the GameBooster developer:</p>
+        <div class="contact-box">
+          <strong>GameBooster Privacy Contact</strong><br>
+          <a class="email" href="mailto:m.zakria.se@gmail.com">m.zakria.se@gmail.com</a>
+          <p class="muted">Please include “GameBooster Privacy” in the subject line. Do not send passwords, government identification, or other unnecessary sensitive information.</p>
+        </div>
+      </section>
+    </main>
   </div>
+
+  <footer class="shell">
+    <p>GameBooster · Android package com.coderhub.gamebooster</p>
+    <p>© 2026 GameBooster. This page is static and uses no tracking scripts.</p>
+  </footer>
 </body>
 </html>
