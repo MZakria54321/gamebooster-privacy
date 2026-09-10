@@ -168,7 +168,7 @@
         <div>
           <p class="eyebrow">GameBooster for Android</p>
           <h1>Privacy Policy</h1>
-          <p class="updated"><strong>Effective and last updated:</strong> August 19, 2026</p>
+          <p class="updated"><strong>Effective and last updated:</strong> September 10, 2026</p>
         </div>
       </div>
 
@@ -178,7 +178,7 @@
 
       <div class="quick-grid" aria-label="Privacy highlights">
         <div class="quick-card"><b>Local-first</b><span>Game selections, preferences, and feature histories are stored on your device.</span></div>
-        <div class="quick-card"><b>Optional access</b><span>Usage Access and Do Not Disturb access are optional and used only for the related game-mode features.</span></div>
+        <div class="quick-card"><b>Optional access</b><span>Usage Access, Do Not Disturb, notifications, and display-over-apps access are used only for the related features you select.</span></div>
         <div class="quick-card"><b>Advertising</b><span>The App displays Google AdMob banner and voluntary rewarded advertisements.</span></div>
       </div>
     </div>
@@ -191,7 +191,7 @@
       <a href="#information">2. Information handled</a>
       <a href="#permissions">3. Permissions</a>
       <a href="#uses">4. How information is used</a>
-      <a href="#ads">5. Advertising and UMP</a>
+      <a href="#ads">5. Advertising</a>
       <a href="#sharing">6. Sharing</a>
       <a href="#retention">7. Retention and deletion</a>
       <a href="#choices">8. Your choices and rights</a>
@@ -218,11 +218,11 @@
             <thead><tr><th>Category</th><th>Examples</th><th>Purpose and storage</th></tr></thead>
             <tbody>
               <tr><td>Game and app information</td><td>Installed launchable app names, package names, icons, Android game-category signals, selected games, favorites, hidden status, category, and last-played time.</td><td>Used to build and organize your local game library and launch apps you select. Library preferences are stored locally.</td></tr>
-              <tr><td>Usage events</td><td>Recent foreground-app package names and timestamps made available by Android Usage Access.</td><td>Used locally to detect selected games and activate optional Auto Game Mode. We do not upload this information to a developer-operated server.</td></tr>
-              <tr><td>Device diagnostics</td><td>Memory totals and pressure, CPU usage sample, storage capacity and free space, battery level, charging state, health, temperature, power-saver state, network transport, manufacturer, model, Android version, and App version.</td><td>Used to display device-health information and measured boost results. Some results and timestamps may be kept in local history.</td></tr>
-              <tr><td>App-owned cache information</td><td>Sizes and paths-count totals for GameBooster-owned cache and temporary directories; measured bytes and file counts removed after you initiate cleaning.</td><td>Used for the Junk Cleaner and Ultra diagnostic scan. The cleaner is limited to App-owned cache and temporary locations.</td></tr>
+              <tr><td>Usage events</td><td>Recent foreground-app package names and timestamps made available by Android Usage Access.</td><td>Used locally to detect selected games for optional Automatic Boost. We do not upload this information to a developer-operated server.</td></tr>
+              <tr><td>Device diagnostics</td><td>Memory totals and pressure, CPU usage sample, storage capacity and free space, battery level, charging state, health, temperature, Android thermal status, power-saver state, network transport and measured HTTPS response time to Google's connectivity endpoint, display refresh rate, manufacturer, model, Android version, and App version.</td><td>Used to display device-health and measured Boost Mode information. The web test is not game-server ping. Some results and timestamps may be kept in local history.</td></tr>
+              <tr><td>App-owned cache information</td><td>Sizes and paths-count totals for GameBooster-owned cache and temporary directories; measured bytes and file counts removed after you initiate cleaning.</td><td>Used for Junk Cleaner statistics and results. The cleaner is limited to App-owned cache and temporary locations.</td></tr>
               <tr><td>Preferences and feature history</td><td>Onboarding status, boost count, up to 50 boost records, up to 30 cleaner-history entries, GFX reference settings, rating-prompt state, and remaining Ultra Boost uses.</td><td>Used to remember your choices and provide App features. Stored locally on your device.</td></tr>
-              <tr><td>Game Mode state</td><td>Whether Auto Game Mode is active, detected-game state, temporary session state, and interruption-filter state needed to restore Do Not Disturb.</td><td>Used locally to operate and stop the foreground game-mode service correctly.</td></tr>
+              <tr><td>Boost Mode state</td><td>Whether Automatic Boost is active, detected-game state, boost mode, overlay state, Android validated-connectivity and transport state, and thermal-pressure state.</td><td>Used locally to operate and stop the foreground Boost Mode service correctly.</td></tr>
               <tr><td>Communications you send us</td><td>Your email address, message content, and attachments if you contact support.</td><td>Used to respond to your request, troubleshoot issues, prevent abuse, and keep necessary support records.</td></tr>
             </tbody>
           </table>
@@ -239,11 +239,11 @@
           <table>
             <thead><tr><th>Permission or access</th><th>Why it is used</th><th>Your control</th></tr></thead>
             <tbody>
-              <tr><td>Internet and network/Wi-Fi state</td><td>Loads Google AdMob ads, retrieves consent information, and reports the current connection type for diagnostics.</td><td>Network access is part of the installed App. You may use Android network controls where available.</td></tr>
+              <tr><td>Internet and network/Wi-Fi state</td><td>Loads Google AdMob ads, reports the current connection type, measures HTTPS response time to Google's connectivity endpoint for diagnostics, checks Android validated connectivity before Boost, and monitors connection loss or transport changes during a manually started Ultra session.</td><td>Network access is part of the installed App. These features do not alter or accelerate the connection and are not game-server ping.</td></tr>
               <tr><td>Usage Access</td><td>Reads recent foreground-app events to help identify games and optionally detect when a selected game is active.</td><td>Optional. Grant or revoke it in Android Settings. Manual library and other unaffected features remain available.</td></tr>
-              <tr><td>Do Not Disturb access</td><td>Lets Auto Game Mode temporarily silence interruptions and later restore the previous interruption setting.</td><td>Optional. Grant or revoke it in Android Settings.</td></tr>
-              <tr><td>Foreground service and notification</td><td>Keeps Auto Game Mode operating visibly while it watches for selected games. Android may display an ongoing notification.</td><td>You choose whether to enable Auto Game Mode and can stop it in the App or system controls.</td></tr>
-              <tr><td>Run after device startup</td><td>Allows the App to restore Auto Game Mode after boot only when that feature was previously enabled.</td><td>Disable Auto Game Mode or restrict the App through Android system settings.</td></tr>
+              <tr><td>Do Not Disturb access</td><td>Lets Boost Mode temporarily silence interruptions and later restore the previous interruption setting.</td><td>Optional. Boost Mode still works without it. Grant or revoke it in Android Settings.</td></tr>
+              <tr><td>Foreground services and notifications</td><td>Keeps requested Boost Mode or Display Rate Overlay operating visibly. Boost Mode supports selected-game detection; the overlay service keeps the user-controlled badge available above other apps. Each active service provides an ongoing notification with a stop action.</td><td>Notification permission is requested on Android versions that require it. You can stop Boost Mode or turn off the overlay in the App or from its notification.</td></tr>
+              <tr><td>Display over other apps</td><td>Shows the optional compact display refresh-rate badge above GameBooster and other apps. It reports only the current Android display refresh rate in Hz. It does not report game-rendered FPS or promise a performance increase.</td><td>Optional. Display Rate Overlay in Tools opens Android Settings only when the system grant is missing. After the grant, switching it on immediately shows the badge through a user-visible foreground service; switching it off removes the badge without revoking the Android grant.</td></tr>
               <tr><td>App visibility through launcher queries</td><td>Finds launchable apps so you can create and manage a game library without requesting broad access to every installed package.</td><td>Used only for the library and game-detection features.</td></tr>
             </tbody>
           </table>
@@ -255,29 +255,28 @@
         <h2>4. How information is used</h2>
         <p>We use information handled by the App to:</p>
         <ul>
-          <li>provide and maintain the game library, device diagnostics, safe memory-trim reporting, app-owned cache cleaning, boost history, and optional Auto Game Mode;</li>
+          <li>provide and maintain the game library, measured device and Boost Mode diagnostics, Ultra thermal/network guards, app-owned cache cleaning, boost history, and optional Automatic Boost;</li>
           <li>remember your local choices and show accurate feature status;</li>
           <li>display, measure, secure, and prevent abuse of advertisements through Google AdMob;</li>
           <li>provide voluntary rewarded ads that unlock the clearly described in-App reward only after the ad SDK confirms completion;</li>
           <li>diagnose failures, protect the App, respond to support requests, and comply with applicable law.</li>
         </ul>
-        <p>Where applicable, processing may rely on your consent, performance of the service you request, our legitimate interests in operating and securing the App, and compliance with legal obligations. You may withdraw a permission or advertising consent where the relevant controls are available.</p>
+        <p>Where applicable, processing may rely on performance of the service you request, our legitimate interests in operating and securing the App, and compliance with legal obligations. You may withdraw Android permissions through the relevant system controls and manage Google advertising choices through your device or Google account.</p>
       </section>
 
       <section id="ads">
-        <h2>5. Advertising, rewarded ads, and consent</h2>
-        <p>The App uses <strong>Google AdMob</strong> to display banner advertisements and voluntary rewarded advertisements. When you choose “Watch Ad,” Google may show a video, playable ad, survey, or similar rewarded format. Ultra Boost is granted only after the advertising SDK confirms that the reward was earned. Closing, skipping, or failing to load an ad does not grant the reward.</p>
+        <h2>5. Advertising and rewarded ads</h2>
+        <p>The App uses <strong>Google AdMob</strong>. Mobile Ads initializes directly when the App starts, and a banner advertisement loads on the Dashboard after SDK initialization. Rewarded advertisements are displayed only when you choose the Ultra Boost “Watch Ad” unlock action. Google may show a video, playable ad, survey, or similar rewarded format. Ultra Boost uses are granted only after the advertising SDK confirms that the reward was earned. Display Rate Overlay remains a separate user-controlled measured tool. Closing, skipping, or failing to load an ad does not grant the reward.</p>
         <p>Google and its advertising partners may automatically receive or process information such as:</p>
         <ul>
           <li>the App name and package identifier;</li>
           <li>IP address and approximate/general location derived from it;</li>
           <li>device and advertising identifiers or other app-instance identifiers, subject to device settings and applicable law;</li>
           <li>device type, operating system, language, network information, and basic diagnostics;</li>
-          <li>ad requests, impressions, views, clicks, reward events, and fraud-prevention signals;</li>
-          <li>privacy and consent signals where Google’s User Messaging Platform (“UMP”) applies.</li>
+          <li>ad requests, impressions, views, clicks, reward events, and fraud-prevention signals.</li>
         </ul>
         <p>The App requests non-personalized ads where configured. Non-personalized ads may still use contextual information, frequency capping, aggregated reporting, security signals, IP-derived general location, and device storage or identifiers where permitted.</p>
-        <p>Where required and configured for your region, UMP may present Google’s privacy message before ads are requested. When available, you can revisit those choices through <strong>Settings → Advertising privacy choices</strong>. You can also manage advertising controls through your Android device and Google account.</p>
+        <p>The App does not currently present an in-App User Messaging Platform consent form or advertising privacy-options screen. Mobile Ads initialization is not gated by an in-App consent status. You can manage available advertising controls through your Android device and Google account. The developer must review the advertising configuration and distribution regions against applicable Google policies and legal requirements before release.</p>
         <p>Learn more from <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information from apps that use its services</a>, the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>, and <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">My Ad Center</a>.</p>
       </section>
 
@@ -311,16 +310,15 @@
         <h2>8. Your choices and privacy rights</h2>
         <p>You can:</p>
         <ul>
-          <li>decline or revoke Usage Access and Do Not Disturb access through Android Settings;</li>
-          <li>disable Auto Game Mode and its foreground service;</li>
+          <li>decline or revoke Usage Access, Do Not Disturb, notification, and display-over-apps access through Android Settings;</li>
+          <li>disable Automatic Boost and stop the foreground Boost Mode service;</li>
           <li>clear supported local histories and preferences in the App;</li>
           <li>clear all App storage or uninstall the App;</li>
-          <li>use UMP’s advertising privacy choices when that option is required and available;</li>
           <li>manage Google ad personalization and related controls in your Google account or Android settings;</li>
           <li>contact us to ask questions or exercise rights provided by applicable privacy law.</li>
         </ul>
         <p>Depending on where you live, you may have rights to request access, correction, deletion, restriction, portability, withdrawal of consent, or objection to certain processing. You may also have the right to complain to your local data-protection authority.</p>
-        <p>We do not sell personal information for money. Depending on local law and advertising configuration, some advertising activity may be described as “sharing,” “targeted advertising,” or a similar term. Use the available Google/UMP controls or contact us regarding an applicable request. We may need enough information to verify and respond to your request, but we cannot retrieve records stored only on your device.</p>
+        <p>We do not sell personal information for money. Depending on local law and advertising configuration, some advertising activity may be described as “sharing,” “targeted advertising,” or a similar term. Use the available Google account or Android controls, or contact us regarding an applicable request. We may need enough information to verify and respond to your request, but we cannot retrieve records stored only on your device.</p>
       </section>
 
       <section id="children">
